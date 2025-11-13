@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Princess Memory Game 👑 | Treine sua memória no mundo das princesas!</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* --- VARIÁVEIS CSS --- */
+    :root {
+      --primary-color: #ff4fa0;
+      --secondary-color: #ff80c0;
+      --accent-color: #d63384;
+      --light-color: #ffe6f3;
+      --dark-color: #6b1b5a;
+      --text-color: #6b1b5a;
+      --white: #ffffff;
+      --shadow: 0 4px 15px rgba(0,0,0,0.1);
+      --transition: all 0.3s ease;
+    }
+
+    /* --- ESTILO GERAL --- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(180deg, #ffb6e6, #ffe6f3);
+      color: var(--text-color);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+
+    header {
+      width: 100%;
+      background-color: var(--secondary-color);
+      color: var(--white);
+      padding: 20px 10px;
+      font-size: 1.8em;
+      font-weight: bold;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    main {
+      flex: 1;
+      padding: 30px 20px;
+      max-width: 1200px;
+      width: 100%;
+    }
+
+    section {
+      margin: 60px 0;
+    }
+
+    h1 {
+      font-size: 2.2em;
+      color: var(--accent-color);
+      margin-bottom: 15px;
+    }
+
+    h2 {
+      font-size: 1.8em;
+      color: var(--accent-color);
+      margin-bottom: 20px;
+      position: relative;
+      display: inline-block;
+    }
+
+    h2::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 80px;
+      height: 3px;
+      background-color: var(--primary-color);
+      border-radius: 2px;
+    }
+
+    h3 {
+      font-size: 1.3em;
+      color: var(--accent-color);
+      margin-bottom: 10px;
+    }
+
+    p {
+      font-size: 1.1em;
+      margin-bottom: 25px;
+      max-width: 800px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .screenshot {
+      width: 90%;
+      max-width: 350px;
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 25px;
+      transition: var(--transition);
+    }
+
+    .screenshot:hover {
+      transform: scale(1.02);
+    }
+
+    .download-btn {
+      background-color: var(--primary-color);
+      color: var(--white);
+      font-size: 1.1em;
+      font-weight: bold;
+      padding: 15px 30px;
+      border: none;
+      border-radius: 30px;
+      text-decoration: none;
+      box-shadow: var(--shadow);
+      transition: var(--transition);
+      display: inline-block;
+      margin: 10px;
+    }
+
+    .download-btn:hover {
+      background-color: #ff66b2;
+      transform: scale(1.05);
+    }
+
+    .features {
+      margin-top: 40px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+    }
+
+    .feature {
+      background: rgba(255,255,255,0.7);
+      border-radius: 20px;
+      padding: 20px;
+      width: 220px;
+      box-shadow: var(--shadow);
+      transition: var(--transition);
+    }
+
+    .feature:hover {
+      transform: translateY(-5px);
+      background: rgba(255,255,255,0.9);
+    }
+
+    .feature i {
+      font-size: 2em;
+      margin-bottom: 10px;
+      color: var(--accent-color);
+    }
+
+    .stats {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 30px;
+      margin: 40px 0;
+    }
+
+    .stat-item {
+      background: rgba(255,255,255,0.7);
+      border-radius: 15px;
+      padding: 20px;
+      width: 180px;
+      box-shadow: var(--shadow);
+    }
+
+    .stat-number {
+      font-size: 2.5em;
+      font-weight: bold;
+      color: var(--accent-color);
+      margin-bottom: 5px;
+    }
+
+    .stat-label {
+      font-size: 0.9em;
+    }
+
+    .testimonials {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+      margin-top: 30px;
+    }
+
+    .testimonial {
+      background: rgba(255,255,255,0.7);
+      border-radius: 15px;
+      padding: 20px;
+      width: 300px;
+      box-shadow: var(--shadow);
+      text-align: left;
+    }
+
+    .testimonial-text {
+      font-style: italic;
+      margin-bottom: 15px;
+    }
+
+    .testimonial-author {
+      display: flex;
+      align-items: center;
+    }
+
+    .author-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background-color: var(--secondary-color);
+      margin-right: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: bold;
+    }
+
+    .game-image {
+      width: 90%;
+      max-width: 500px;
+      margin: 30px auto;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      position: relative;
+    }
+
+    .game-image-content {
+      width: 100%;
+      height: 300px;
+      background: linear-gradient(135deg, #ffb6e6, #ff80c0);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      padding: 20px;
+    }
+
+    .game-image-content h3 {
+      color: white;
+      font-size: 1.8em;
+      margin-bottom: 15px;
+    }
+
+    .game-image-content p {
+      color: white;
+      max-width: 400px;
+    }
+
+    .princess-cards {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .princess-card {
+      width: 60px;
+      height: 80px;
+      background-color: white;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5em;
+      box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+    }
+
+    .faq-container {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .faq-item {
+      background: rgba(255,255,255,0.7);
+      border-radius: 10px;
+      margin-bottom: 15px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .faq-question {
+      padding: 15px 20px;
+      font-weight: bold;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .faq-answer {
+      padding: 0 20px;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease;
+    }
+
+    .faq-item.active .faq-answer {
+      padding: 0 20px 15px;
+      max-height: 200px;
+    }
+
+    .newsletter {
+      background: rgba(255,255,255,0.7);
+      border-radius: 20px;
+      padding: 30px;
+      max-width: 600px;
+      margin: 0 auto;
+      box-shadow: var(--shadow);
+    }
+
+    .newsletter-form {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      margin-top: 20px;
+    }
+
+    .newsletter-input {
+      padding: 12px 15px;
+      border: 2px solid var(--secondary-color);
+      border-radius: 30px;
+      font-size: 1em;
+      outline: none;
+    }
+
+    .newsletter-btn {
+      background-color: var(--primary-color);
+      color: white;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 30px;
+      font-size: 1em;
+      font-weight: bold;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .newsletter-btn:hover {
+      background-color: #ff66b2;
+    }
+
+    footer {
+      background-color: var(--secondary-color);
+      color: var(--white);
+      padding: 20px 10px;
+      font-size: 0.9em;
+      width: 100%;
+    }
+
+    /* --- RESPONSIVIDADE --- */
+    @media (max-width: 768px) {
+      header {
+        font-size: 1.4em;
+      }
+
+      h1 {
+        font-size: 1.8em;
+      }
+
+      h2 {
+        font-size: 1.5em;
+      }
+
+      .download-btn {
+        font-size: 1em;
+        padding: 12px 25px;
+      }
+
+      .feature {
+        width: 100%;
+        max-width: 300px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      header {
+        font-size: 1.2em;
+      }
+
+      h1 {
+        font-size: 1.6em;
+      }
+
+      h2 {
+        font-size: 1.3em;
+      }
+
+      .stat-item {
+        width: 140px;
+      }
+
+      .stat-number {
+        font-size: 2em;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    👑 Princess Memory Game 👑
+  </header>
+
+  <main>
+    <!-- Seção Hero -->
+    <section class="hero">
+      <h1>Treine sua memória no mundo das princesas!</h1>
+      <p>
+        Descubra um mundo mágico cheio de desafios! Combine os pares de princesas, passe de fase e desbloqueie novos níveis encantados.  
+      </p>
+
+      
+
+      <div>
+        <a href="jogoav1.apk" class="download-btn" download>
+          <i class="fas fa-download"></i> Baixar APK Agora
+        </a>
+      </div>
+    </section>
+
+    <!-- Seção de Estatísticas -->
+    <section class="stats-section">
+      <h2>Por que as crianças adoram?</h2>
+      <div class="stats">
+        <div class="stat-item">
+          <div class="stat-number">10k+</div>
+          <div class="stat-label">Downloads</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">4.8</div>
+          <div class="stat-label">Avaliação Média</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">12</div>
+          <div class="stat-label">Princesas Diferentes</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">100%</div>
+          <div class="stat-label">Sem Anúncios</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Seção de Imagem do Jogo -->
+    <section class="game-image-section">
+      <h2>Conheça o Jogo</h2>
+      <div class="game-image">
+        <div class="game-image-content">
+          <h3>Princess Memory Game</h3>
+          <p>Combine os pares de princesas e divirta-se com este jogo educativo!</p>
+          <div class="princess-cards">
+            <div class="princess-card">👸</div>
+            <div class="princess-card">👑</div>
+            <div class="princess-card">🌟</div>
+            <div class="princess-card">💖</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Seção de Recursos -->
+    <section class="features-section">
+      <h2>Recursos Incríveis</h2>
+      <div class="features">
+        <div class="feature">
+          <i class="fas fa-star"></i>
+          <h3>Vários níveis</h3>
+          <p>Dificuldade progressiva para desafiar todas as idades</p>
+        </div>
+        <div class="feature">
+          <i class="fas fa-crown"></i>
+          <h3>Princesas Diversas</h3>
+          <p>Personagens encantadores para descobrir</p>
+        </div>
+        <div class="feature">
+          <i class="fas fa-palette"></i>
+          <h3>Tema Rosa</h3>
+          <p>Design colorido e envolvente</p>
+        </div>
+        <div class="feature">
+          <i class="fas fa-gamepad"></i>
+          <h3>Jogo Offline</h3>
+          <p>Diversão a qualquer hora, sem internet</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Seção de Depoimentos -->
+    <section class="testimonials-section">
+      <h2>O que os pais dizem</h2>
+      <div class="testimonials">
+        <div class="testimonial">
+          <div class="testimonial-text">
+            "Minha filha de 6 anos adorou! Ela passa horas se divertindo enquanto desenvolve a memória."
+          </div>
+          <div class="testimonial-author">
+            <div class="author-avatar">M</div>
+            <div>
+              <strong>Mariana S.</strong>
+              <div>Mãe de Laura, 6 anos</div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial">
+          <div class="testimonial-text">
+            "Finalmente um jogo educativo que prende a atenção das crianças sem ser violento ou cheio de anúncios."
+          </div>
+          <div class="testimonial-author">
+            <div class="author-avatar">C</div>
+            <div>
+              <strong>Carlos R.</strong>
+              <div>Pai de Sofia, 5 anos</div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial">
+          <div class="testimonial-text">
+            "As princesas são muito fofas e a jogabilidade é simples. Perfeito para entreter as crianças em viagens."
+          </div>
+          <div class="testimonial-author">
+            <div class="author-avatar">A</div>
+            <div>
+              <strong>Ana P.</strong>
+              <div>Mãe de Isabella, 7 anos</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Seção de Perguntas Frequentes -->
+    <section class="faq-section">
+      <h2>Perguntas Frequentes</h2>
+      <div class="faq-container">
+        <div class="faq-item">
+          <div class="faq-question">
+            Para qual idade o jogo é recomendado?
+            <i class="fas fa-chevron-down"></i>
+          </div>
+          <div class="faq-answer">
+            O Princess Memory Game é ideal para crianças de 4 a 10 anos, com níveis de dificuldade que se adaptam a diferentes idades.
+          </div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question">
+            O jogo contém anúncios?
+            <i class="fas fa-chevron-down"></i>
+          </div>
+          <div class="faq-answer">
+            Não! Nosso jogo é completamente livre de anúncios para garantir uma experiência segura e imersiva para as crianças.
+          </div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question">
+            É necessário acesso à internet?
+            <i class="fas fa-chevron-down"></i>
+          </div>
+          <div class="faq-answer">
+            Não! Após o download, o jogo funciona completamente offline, perfeito para viagens e momentos sem conexão.
+          </div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question">
+            Como faço para instalar o APK?
+            <i class="fas fa-chevron-down"></i>
+          </div>
+          <div class="faq-answer">
+            Basta baixar o arquivo, permitir a instalação de fontes desconhecidas nas configurações do seu dispositivo e seguir as instruções de instalação.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Seção de Newsletter -->
+    <section class="newsletter-section">
+      <div class="newsletter">
+        <h2>Fique por Dentro!</h2>
+        <p>Receba atualizações sobre novos níveis e personagens diretamente no seu e-mail.</p>
+        <form class="newsletter-form">
+          <input type="email" class="newsletter-input" placeholder="Seu melhor e-mail" required>
+          <button type="submit" class="newsletter-btn">Inscrever-se</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Seção de Download Final -->
+    <section class="final-cta">
+      <h2>Pronto para a diversão?</h2>
+      <p>Baixe agora e comece sua aventura no mundo das princesas!</p>
+      <a href="jogoav1.apk" class="download-btn" download>
+        <i class="fas fa-download"></i> Baixar Agora - É Grátis!
+      </a>
+    </section>
+  </main>
+
+  <footer>
+    © 2025 Princess Memory Game | Desenvolvido por Ana Brandão
+  </footer>
+
+  <script>
+    // FAQ Accordion
+    document.querySelectorAll('.faq-question').forEach(question => {
+      question.addEventListener('click', () => {
+        const item = question.parentNode;
+        item.classList.toggle('active');
+      });
+    });
+
+    // Newsletter Form Submission
+    document.querySelector('.newsletter-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const email = this.querySelector('input[type="email"]').value;
+      alert(`Obrigado por se inscrever com o e-mail: ${email}! Em breve você receberá nossas novidades.`);
+      this.reset();
+    });
+  </script>
+</body>
+</html>
